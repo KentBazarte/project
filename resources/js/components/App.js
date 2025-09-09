@@ -2,10 +2,10 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import StudentList from './StudentList';
 import FacultyList from './FacultyList';
-import RaperList from './RaperList';
+import AdminList from './AdminList';
 import AddStudentForm from './AddStudentForm';
 import AddFacultyForm from './AddFacultyForm';
-import AddRaperForm from './AddRaperForm';
+import AddAdminForm from './AddAdminForm';
 
 // Configure axios base URL
 axios.defaults.baseURL = '/api/v1';
@@ -14,7 +14,7 @@ function App() {
     const [activeTab, setActiveTab] = useState('students');
     const [students, setStudents] = useState([]);
     const [faculties, setFaculties] = useState([]);
-    const [rapers, setRapers] = useState([]);
+    const [admins, setAdmins] = useState([]);
     const [loading, setLoading] = useState(false);
 
     // Fetch data functions
@@ -40,13 +40,13 @@ function App() {
         setLoading(false);
     };
 
-    const fetchRapers = async () => {
+    const fetchAdmins = async () => {
         setLoading(true);
         try {
-            const response = await axios.get('/rapers');
-            setRapers(response.data.data);
+            const response = await axios.get('/admins');
+            setAdmins(response.data.data);
         } catch (error) {
-            console.error('Error fetching rapers:', error);
+            console.error('Error fetching admins:', error);
         }
         setLoading(false);
     };
@@ -63,8 +63,8 @@ function App() {
             fetchStudents();
         } else if (tab === 'faculties' && faculties.length === 0) {
             fetchFaculties();
-        } else if (tab === 'rapers' && rapers.length === 0) {
-            fetchRapers();
+        } else if (tab === 'admins' && admins.length === 0) {
+            fetchAdmins();
         }
     };
 
@@ -101,11 +101,11 @@ function App() {
                                 </li>
                                 <li className="nav-item" role="presentation">
                                     <button
-                                        className={`nav-link ${activeTab === 'rapers' ? 'active' : ''}`}
-                                        onClick={() => handleTabChange('rapers')}
+                                        className={`nav-link ${activeTab === 'admins' ? 'active' : ''}`}
+                                        onClick={() => handleTabChange('admins')}
                                         type="button"
                                     >
-                                        Rapers
+                                        Admins
                                     </button>
                                 </li>
                             </ul>
@@ -146,18 +146,18 @@ function App() {
                                     </div>
                                 )}
 
-                                {activeTab === 'rapers' && (
+                                {activeTab === 'admins' && (
                                     <div className="tab-pane fade show active">
                                         <div className="row">
                                             <div className="col-md-8">
-                                                <RaperList 
-                                                    rapers={rapers} 
+                                                <AdminList 
+                                                    admins={admins} 
                                                     loading={loading}
-                                                    onRefresh={fetchRapers}
+                                                    onRefresh={fetchAdmins}
                                                 />
                                             </div>
                                             <div className="col-md-4">
-                                                <AddRaperForm onRaperAdded={fetchRapers} />
+                                                <AddAdminForm onAdminAdded={fetchAdmins} />
                                             </div>
                                         </div>
                                     </div>

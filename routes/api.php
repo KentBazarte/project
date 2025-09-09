@@ -4,7 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\StudentController;
 use App\Http\Controllers\Api\FacultyController;
-use App\Http\Controllers\Api\RaperController;
+use App\Http\Controllers\Api\AdminController;
 
 /*
 |--------------------------------------------------------------------------
@@ -37,10 +37,10 @@ Route::prefix('v1')->group(function () {
     Route::put('/faculties/{id}', [FacultyController::class, 'update']);
     Route::delete('/faculties/{id}', [FacultyController::class, 'destroy']);
     
-    // Raper API
-    Route::get('/rapers', [RaperController::class, 'index']);
-    Route::get('/rapers/{id}', [RaperController::class, 'show']);
-    Route::post('/rapers', [RaperController::class, 'store']);
-    Route::put('/rapers/{id}', [RaperController::class, 'update']);
-    Route::delete('/rapers/{id}', [RaperController::class, 'destroy']);
+    // Admin API
+    Route::get('/admins', [AdminController::class, 'index']);
+    Route::get('/admins/{id}', [AdminController::class, 'show']);
+    Route::post('/admins', [AdminController::class, 'store']);
+    Route::put('/admins/{id}', [AdminController::class, 'update']);
+    Route::delete('/admins/{id}', [AdminController::class, 'destroy']);
 });

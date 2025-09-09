@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Faculty;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 
@@ -14,7 +14,7 @@ class FacultyController extends Controller
      */
     public function index(): JsonResponse
     {
-        $faculties = Faculty::all();
+        $faculties = DB::table('faculties')->get();
         return response()->json([
             'success' => true,
             'data' => $faculties
@@ -36,7 +36,19 @@ class FacultyController extends Controller
             'office_location' => 'nullable|string|max:255',
         ]);
 
-        $faculty = Faculty::create($request->all());
+        $id = DB::table('faculties')->insertGetId([
+            'faculty_id' => $request->input('faculty_id'),
+            'first_name' => $request->input('first_name'),
+            'last_name' => $request->input('last_name'),
+            'email' => $request->input('email'),
+            'department' => $request->input('department'),
+            'phone' => $request->input('phone'),
+            'office_location' => $request->input('office_location'),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $faculty = DB::table('faculties')->where('id', $id)->first();
 
         return response()->json([
             'success' => true,
@@ -50,7 +62,7 @@ class FacultyController extends Controller
      */
     public function show(string $id): JsonResponse
     {
-        $faculty = Faculty::find($id);
+        $faculty = DB::table('faculties')->where('id', $id)->first();
         
         if (!$faculty) {
             return response()->json([
@@ -70,7 +82,7 @@ class FacultyController extends Controller
      */
     public function update(Request $request, string $id): JsonResponse
     {
-        $faculty = Faculty::find($id);
+        $faculty = DB::table('faculties')->where('id', $id)->first();
         
         if (!$faculty) {
             return response()->json([
@@ -89,7 +101,16 @@ class FacultyController extends Controller
             'office_location' => 'nullable|string|max:255',
         ]);
 
-        $faculty->update($request->all());
+        DB::table('faculties')->where('id', $id)->update([
+            'faculty_id' => $request->input('faculty_id', $faculty->faculty_id),
+            'first_name' => $request->input('first_name', $faculty->first_name),
+            'last_name' => $request->input('last_name', $faculty->last_name),
+            'email' => $request->input('email', $faculty->email),
+            'department' => $request->input('department', $faculty->department),
+            'phone' => $request->input('phone', $faculty->phone),
+            'office_location' => $request->input('office_location', $faculty->office_location),
+            'updated_at' => now(),
+        ]);
 
         return response()->json([
             'success' => true,
@@ -103,7 +124,7 @@ class FacultyController extends Controller
      */
     public function destroy(string $id): JsonResponse
     {
-        $faculty = Faculty::find($id);
+        $faculty = DB::table('faculties')->where('id', $id)->first();
         
         if (!$faculty) {
             return response()->json([
@@ -112,7 +133,7 @@ class FacultyController extends Controller
             ], 404);
         }
 
-        $faculty->delete();
+        DB::table('faculties')->where('id', $id)->delete();
 
         return response()->json([
             'success' => true,

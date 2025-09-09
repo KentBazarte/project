@@ -13,13 +13,15 @@ class CreateStudentDetails extends Migration
      */
     public function up()
     {
-        Schema::create('student_details', function (Blueprint $table) {
+        Schema::create('students', function (Blueprint $table) {
             $table->id();
-            $table ->string('student_name')->unique;
-            $table->timestamps();   
-            
-            
-
+            $table->string('student_id');
+            $table->string('first_name');
+            $table->string('last_name');
+            $table->string('email');
+            $table->string('phone')->nullable();
+            $table->string('address', 500)->nullable();
+            $table->timestamps();
         });
     }
 
@@ -30,6 +32,6 @@ class CreateStudentDetails extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('student_details');
+        Schema::dropIfExists('students');
     }
 }

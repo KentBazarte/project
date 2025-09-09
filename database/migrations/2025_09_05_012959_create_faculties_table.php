@@ -15,7 +15,13 @@ class CreateFacultiesTable extends Migration
     {
         Schema::create('faculties', function (Blueprint $table) {
             $table->id();
-            $table ->string('faculty_name')->unique;            
+            $table->string('faculty_id');
+            $table->string('first_name');
+            $table->string('last_name');
+            $table->string('email');
+            $table->string('department');
+            $table->string('phone')->nullable();
+            $table->string('office_location')->nullable();
             $table->timestamps();
         });
     }

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Student;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 
@@ -14,7 +14,7 @@ class StudentController extends Controller
      */
     public function index(): JsonResponse
     {
-        $students = Student::all();
+        $students = DB::table('students')->get();
         return response()->json([
             'success' => true,
             'data' => $students
@@ -35,7 +35,18 @@ class StudentController extends Controller
             'address' => 'nullable|string|max:500',
         ]);
 
-        $student = Student::create($request->all());
+        $id = DB::table('students')->insertGetId([
+            'student_id' => $request->input('student_id'),
+            'first_name' => $request->input('first_name'),
+            'last_name' => $request->input('last_name'),
+            'email' => $request->input('email'),
+            'phone' => $request->input('phone'),
+            'address' => $request->input('address'),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $student = DB::table('students')->where('id', $id)->first();
 
         return response()->json([
             'success' => true,
@@ -49,7 +60,7 @@ class StudentController extends Controller
      */
     public function show(string $id): JsonResponse
     {
-        $student = Student::find($id);
+        $student = DB::table('students')->where('id', $id)->first();
         
         if (!$student) {
             return response()->json([
@@ -69,7 +80,7 @@ class StudentController extends Controller
      */
     public function update(Request $request, string $id): JsonResponse
     {
-        $student = Student::find($id);
+        $student = DB::table('students')->where('id', $id)->first();
         
         if (!$student) {
             return response()->json([
@@ -87,7 +98,15 @@ class StudentController extends Controller
             'address' => 'nullable|string|max:500',
         ]);
 
-        $student->update($request->all());
+        DB::table('students')->where('id', $id)->update([
+            'student_id' => $request->input('student_id', $student->student_id),
+            'first_name' => $request->input('first_name', $student->first_name),
+            'last_name' => $request->input('last_name', $student->last_name),
+            'email' => $request->input('email', $student->email),
+            'phone' => $request->input('phone', $student->phone),
+            'address' => $request->input('address', $student->address),
+            'updated_at' => now(),
+        ]);
 
         return response()->json([
             'success' => true,
@@ -101,7 +120,7 @@ class StudentController extends Controller
      */
     public function destroy(string $id): JsonResponse
     {
-        $student = Student::find($id);
+        $student = DB::table('students')->where('id', $id)->first();
         
         if (!$student) {
             return response()->json([
@@ -110,7 +129,7 @@ class StudentController extends Controller
             ], 404);
         }
 
-        $student->delete();
+        DB::table('students')->where('id', $id)->delete();
 
         return response()->json([
             'success' => true,
