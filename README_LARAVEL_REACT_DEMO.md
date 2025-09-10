@@ -1,6 +1,6 @@
 # Laravel React Demo - Student Management System
 
-This is a comprehensive Laravel-React integration demo that showcases a Student Management System with three main entities: Students, Faculties, and Rapers.
+This is a comprehensive Laravel-React integration demo that showcases a Student Management System with three main entities: Students, Faculties, and admins.
 
 ## Features
 
@@ -17,11 +17,11 @@ This is a comprehensive Laravel-React integration demo that showcases a Student 
 - **API Controllers**: `app/Http/Controllers/Api/`
   - `StudentController.php` - Handles student operations
   - `FacultyController.php` - Handles faculty operations  
-  - `RaperController.php` - Handles raper operations
+  - `AdminController.php` - Handles admin operations
 - **Models**: `app/Models/`
   - `student.php` - Student model
   - `faculty.php` - Faculty model
-  - `raper.php` - Raper model
+  - `Admin.php` - Admin model
 - **API Routes**: `routes/api.php` - RESTful API endpoints
 - **Web Routes**: `routes/web.php` - Serves React app
 
@@ -30,11 +30,11 @@ This is a comprehensive Laravel-React integration demo that showcases a Student 
 - **List Components**: 
   - `StudentList.js` - Displays students in table format
   - `FacultyList.js` - Displays faculties in table format
-  - `RaperList.js` - Displays rapers in table format
+  - `AdminList.js` - Displays Admins in table format
 - **Form Components**:
   - `AddStudentForm.js` - Form to add new students
   - `AddFacultyForm.js` - Form to add new faculties
-  - `AddRaperForm.js` - Form to add new rapers
+  - `AddAdminForm.js` - Form to add new admins
 
 ## Installation & Setup
 
@@ -87,17 +87,17 @@ This is a comprehensive Laravel-React integration demo that showcases a Student 
 - `PUT /api/v1/faculties/{id}` - Update faculty
 - `DELETE /api/v1/faculties/{id}` - Delete faculty
 
-### Rapers
-- `GET /api/v1/rapers` - Get all rapers
-- `GET /api/v1/rapers/{id}` - Get specific raper
-- `POST /api/v1/rapers` - Create new raper
-- `PUT /api/v1/rapers/{id}` - Update raper
-- `DELETE /api/v1/rapers/{id}` - Delete raper
+### admins
+- `GET /api/v1/adminss` - Get all adminss
+- `GET /api/v1/adminss/{id}` - Get specific admins
+- `POST /api/v1/adminss` - Create new admin
+- `PUT /api/v1/admins/{id}` - Update admin
+- `DELETE /api/v1/admins/{id}` - Delete admin
 
 ## Usage
 
 1. **Access the application**: Navigate to `http://localhost:8000`
-2. **Navigate between tabs**: Use the Students, Faculties, and Rapers tabs
+2. **Navigate between tabs**: Use the Students, Faculties, and admins tabs
 3. **Add new records**: Use the forms on the right side of each tab
 4. **View records**: All records are displayed in responsive tables
 5. **Delete records**: Click the "Delete" button for any record (with confirmation)
