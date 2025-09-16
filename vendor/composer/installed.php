@@ -5,7 +5,7 @@
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'reference' => '0d04ef681f8041cbd1a81c3494d027494b605e52',
+        'reference' => 'd1cd56aceb60940298c2534854d036da42d3b897',
         'name' => 'laravel/laravel',
         'dev' => true,
     ),
@@ -409,7 +409,7 @@
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
-            'reference' => '0d04ef681f8041cbd1a81c3494d027494b605e52',
+            'reference' => 'd1cd56aceb60940298c2534854d036da42d3b897',
             'dev_requirement' => false,
         ),
         'laravel/sail' => array(
