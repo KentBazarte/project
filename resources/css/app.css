@@ -1,0 +1,63 @@
+/* App-level styles for Laravel React Demo */
+:root{
+	--bg: #f4f6fb;
+	--card: #ffffff;
+	--muted: #6c757d;
+	--accent: #0d6efd;
+}
+
+html,body,#app{
+	height:100%;
+}
+
+body{
+	font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	background: var(--bg);
+	color: #212529;
+}
+
+.container{
+	max-width: 1100px;
+}
+
+.card{
+	background: var(--card);
+	border: none;
+	border-radius: 10px;
+	box-shadow: 0 6px 18px rgba(24,39,75,0.08);
+	margin-bottom: 1.25rem;
+}
+
+.card-header{
+	background: transparent;
+	border-bottom: none;
+}
+
+.card-title{
+	color: #0b1a2b;
+	font-weight:700;
+}
+
+.nav-tabs .nav-link{
+	color: var(--muted);
+	border: none;
+	padding: 0.5rem 1rem;
+}
+.nav-tabs .nav-link.active{
+	color: var(--accent);
+	border-bottom: 3px solid var(--accent);
+}
+
+/* Lists */
+.list-group-item{
+	border: none;
+	padding: 0.75rem 1rem;
+}
+
+@media (max-width:767px){
+	.container{padding:0 1rem}
+}
+
+/* Small helpers */
+.muted{color:var(--muted)}
+.text-accent{color:var(--accent)}

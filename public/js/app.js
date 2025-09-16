@@ -59237,120 +59237,82 @@ function App() {
     }
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
-    className: "container-fluid",
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
-      className: "row",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
-        className: "col-12",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("div", {
-          className: "card",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
-            className: "card-header",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("h2", {
-              className: "card-title text-center mb-0",
-              children: "Laravel React Demo - Student Management System"
-            })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("div", {
-            className: "card-body",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("ul", {
-              className: "nav nav-tabs mb-4",
-              id: "mainTabs",
-              role: "tablist",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("li", {
-                className: "nav-item",
-                role: "presentation",
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("button", {
-                  className: "nav-link ".concat(activeTab === 'students' ? 'active' : ''),
-                  onClick: function onClick() {
-                    return handleTabChange('students');
-                  },
-                  type: "button",
-                  children: "Students"
-                })
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("li", {
-                className: "nav-item",
-                role: "presentation",
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("button", {
-                  className: "nav-link ".concat(activeTab === 'faculties' ? 'active' : ''),
-                  onClick: function onClick() {
-                    return handleTabChange('faculties');
-                  },
-                  type: "button",
-                  children: "Faculties"
-                })
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("li", {
-                className: "nav-item",
-                role: "presentation",
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("button", {
-                  className: "nav-link ".concat(activeTab === 'admins' ? 'active' : ''),
-                  onClick: function onClick() {
-                    return handleTabChange('admins');
-                  },
-                  type: "button",
-                  children: "Admins"
-                })
-              })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("div", {
-              className: "tab-content",
-              children: [activeTab === 'students' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
-                className: "tab-pane fade show active",
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("div", {
-                  className: "row",
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
-                    className: "col-md-8",
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_StudentList__WEBPACK_IMPORTED_MODULE_2__["default"], {
-                      students: students,
-                      loading: loading,
-                      onRefresh: fetchStudents
-                    })
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
-                    className: "col-md-4",
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_AddStudentForm__WEBPACK_IMPORTED_MODULE_5__["default"], {
-                      onStudentAdded: fetchStudents
-                    })
-                  })]
-                })
-              }), activeTab === 'faculties' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
-                className: "tab-pane fade show active",
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("div", {
-                  className: "row",
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
-                    className: "col-md-8",
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_FacultyList__WEBPACK_IMPORTED_MODULE_3__["default"], {
-                      faculties: faculties,
-                      loading: loading,
-                      onRefresh: fetchFaculties
-                    })
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
-                    className: "col-md-4",
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_AddFacultyForm__WEBPACK_IMPORTED_MODULE_6__["default"], {
-                      onFacultyAdded: fetchFaculties
-                    })
-                  })]
-                })
-              }), activeTab === 'admins' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
-                className: "tab-pane fade show active",
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("div", {
-                  className: "row",
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
-                    className: "col-md-8",
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_AdminList__WEBPACK_IMPORTED_MODULE_4__["default"], {
-                      admins: admins,
-                      loading: loading,
-                      onRefresh: fetchAdmins
-                    })
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
-                    className: "col-md-4",
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_AddAdminForm__WEBPACK_IMPORTED_MODULE_7__["default"], {
-                      onAdminAdded: fetchAdmins
-                    })
-                  })]
-                })
-              })]
+    className: "container",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("div", {
+      className: "card mt-4",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("div", {
+        className: "card-header d-flex align-items-center justify-content-between",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("h2", {
+            className: "card-title mb-0",
+            children: "Student Management"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
+            className: "text-muted small",
+            children: "Manage students, faculties and admins"
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("div", {
+            className: "btn-group",
+            role: "group",
+            "aria-label": "Tabs",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("button", {
+              className: "btn btn-sm ".concat(activeTab === 'students' ? 'btn-primary' : 'btn-outline-primary'),
+              onClick: function onClick() {
+                return handleTabChange('students');
+              },
+              children: "Students"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("button", {
+              className: "btn btn-sm ".concat(activeTab === 'faculties' ? 'btn-primary' : 'btn-outline-primary'),
+              onClick: function onClick() {
+                return handleTabChange('faculties');
+              },
+              children: "Faculties"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("button", {
+              className: "btn btn-sm ".concat(activeTab === 'admins' ? 'btn-primary' : 'btn-outline-primary'),
+              onClick: function onClick() {
+                return handleTabChange('admins');
+              },
+              children: "Admins"
             })]
+          })
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
+        className: "card-body",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("div", {
+          className: "row",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("div", {
+            className: "col-lg-8 mb-3",
+            children: [activeTab === 'students' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_StudentList__WEBPACK_IMPORTED_MODULE_2__["default"], {
+              students: students,
+              loading: loading,
+              onRefresh: fetchStudents
+            }), activeTab === 'faculties' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_FacultyList__WEBPACK_IMPORTED_MODULE_3__["default"], {
+              faculties: faculties,
+              loading: loading,
+              onRefresh: fetchFaculties
+            }), activeTab === 'admins' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_AdminList__WEBPACK_IMPORTED_MODULE_4__["default"], {
+              admins: admins,
+              loading: loading,
+              onRefresh: fetchAdmins
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
+            className: "col-lg-4",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("div", {
+              className: "card p-3",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("h5", {
+                className: "mb-3",
+                children: "Quick Actions"
+              }), activeTab === 'students' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_AddStudentForm__WEBPACK_IMPORTED_MODULE_5__["default"], {
+                onStudentAdded: fetchStudents
+              }), activeTab === 'faculties' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_AddFacultyForm__WEBPACK_IMPORTED_MODULE_6__["default"], {
+                onFacultyAdded: fetchFaculties
+              }), activeTab === 'admins' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_AddAdminForm__WEBPACK_IMPORTED_MODULE_7__["default"], {
+                onAdminAdded: fetchAdmins
+              })]
+            })
           })]
         })
-      })
+      })]
     })
   });
 }

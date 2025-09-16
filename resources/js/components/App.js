@@ -69,99 +69,54 @@ function App() {
     };
 
     return (
-        <div className="container-fluid">
-            <div className="row">
-                <div className="col-12">
-                    <div className="card">
-                        <div className="card-header">
-                            <h2 className="card-title text-center mb-0">
-                                Laravel React Demo - Student Management System
-                            </h2>
+        <div className="container">
+            <div className="card mt-4">
+                <div className="card-header d-flex align-items-center justify-content-between">
+                    <div>
+                        <h2 className="card-title mb-0">Student Management</h2>
+                        <div className="text-muted small">Manage students, faculties and admins</div>
+                    </div>
+                    <div>
+                        <div className="btn-group" role="group" aria-label="Tabs">
+                            <button className={`btn btn-sm ${activeTab === 'students' ? 'btn-primary' : 'btn-outline-primary'}`} onClick={() => handleTabChange('students')}>Students</button>
+                            <button className={`btn btn-sm ${activeTab === 'faculties' ? 'btn-primary' : 'btn-outline-primary'}`} onClick={() => handleTabChange('faculties')}>Faculties</button>
+                            <button className={`btn btn-sm ${activeTab === 'admins' ? 'btn-primary' : 'btn-outline-primary'}`} onClick={() => handleTabChange('admins')}>Admins</button>
                         </div>
-                        <div className="card-body">
-                            {/* Navigation Tabs */}
-                            <ul className="nav nav-tabs mb-4" id="mainTabs" role="tablist">
-                                <li className="nav-item" role="presentation">
-                                    <button
-                                        className={`nav-link ${activeTab === 'students' ? 'active' : ''}`}
-                                        onClick={() => handleTabChange('students')}
-                                        type="button"
-                                    >
-                                        Students
-                                    </button>
-                                </li>
-                                <li className="nav-item" role="presentation">
-                                    <button
-                                        className={`nav-link ${activeTab === 'faculties' ? 'active' : ''}`}
-                                        onClick={() => handleTabChange('faculties')}
-                                        type="button"
-                                    >
-                                        Faculties
-                                    </button>
-                                </li>
-                                <li className="nav-item" role="presentation">
-                                    <button
-                                        className={`nav-link ${activeTab === 'admins' ? 'active' : ''}`}
-                                        onClick={() => handleTabChange('admins')}
-                                        type="button"
-                                    >
-                                        Admins
-                                    </button>
-                                </li>
-                            </ul>
+                    </div>
+                </div>
+                <div className="card-body">
+                    <div className="row">
+                        <div className="col-lg-8 mb-3">
+                            {activeTab === 'students' && (
+                                <StudentList
+                                    students={students}
+                                    loading={loading}
+                                    onRefresh={fetchStudents}
+                                />
+                            )}
 
-                            {/* Tab Content */}
-                            <div className="tab-content">
-                                {activeTab === 'students' && (
-                                    <div className="tab-pane fade show active">
-                                        <div className="row">
-                                            <div className="col-md-8">
-                                                <StudentList 
-                                                    students={students} 
-                                                    loading={loading}
-                                                    onRefresh={fetchStudents}
-                                                />
-                                            </div>
-                                            <div className="col-md-4">
-                                                <AddStudentForm onStudentAdded={fetchStudents} />
-                                            </div>
-                                        </div>
-                                    </div>
-                                )}
+                            {activeTab === 'faculties' && (
+                                <FacultyList
+                                    faculties={faculties}
+                                    loading={loading}
+                                    onRefresh={fetchFaculties}
+                                />
+                            )}
 
-                                {activeTab === 'faculties' && (
-                                    <div className="tab-pane fade show active">
-                                        <div className="row">
-                                            <div className="col-md-8">
-                                                <FacultyList 
-                                                    faculties={faculties} 
-                                                    loading={loading}
-                                                    onRefresh={fetchFaculties}
-                                                />
-                                            </div>
-                                            <div className="col-md-4">
-                                                <AddFacultyForm onFacultyAdded={fetchFaculties} />
-                                            </div>
-                                        </div>
-                                    </div>
-                                )}
-
-                                {activeTab === 'admins' && (
-                                    <div className="tab-pane fade show active">
-                                        <div className="row">
-                                            <div className="col-md-8">
-                                                <AdminList 
-                                                    admins={admins} 
-                                                    loading={loading}
-                                                    onRefresh={fetchAdmins}
-                                                />
-                                            </div>
-                                            <div className="col-md-4">
-                                                <AddAdminForm onAdminAdded={fetchAdmins} />
-                                            </div>
-                                        </div>
-                                    </div>
-                                )}
+                            {activeTab === 'admins' && (
+                                <AdminList
+                                    admins={admins}
+                                    loading={loading}
+                                    onRefresh={fetchAdmins}
+                                />
+                            )}
+                        </div>
+                        <div className="col-lg-4">
+                            <div className="card p-3">
+                                <h5 className="mb-3">Quick Actions</h5>
+                                {activeTab === 'students' && <AddStudentForm onStudentAdded={fetchStudents} />}
+                                {activeTab === 'faculties' && <AddFacultyForm onFacultyAdded={fetchFaculties} />}
+                                {activeTab === 'admins' && <AddAdminForm onAdminAdded={fetchAdmins} />}
                             </div>
                         </div>
                     </div>
